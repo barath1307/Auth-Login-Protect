@@ -1,9 +1,14 @@
 require('dotenv').config();
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./openapi.json');
 const supabase = require('./supabaseClient');
 
 const app = express();
 app.use(express.json());
+
+// Swagger UI Documentation (Stage 5)
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Reusable Auth Middleware (Stage 4)
 async function authMiddleware(req, res, next) {
@@ -112,4 +117,5 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT} and connected to Supabase`);
+  console.log(`Swagger UI available at http://localhost:${PORT}/docs`);
 });
