@@ -46,8 +46,12 @@
           }
         },
         "responses": {
-          "201": { "description": "User created successfully" },
-          "400": { "description": "Bad Request (missing fields or user already exists)" }
+          "201": {
+            "description": "User created successfully"
+          },
+          "400": {
+            "description": "Bad Request (missing fields or user already exists)"
+          }
         }
       }
     },
@@ -77,9 +81,15 @@
           }
         },
         "responses": {
-          "200": { "description": "Login successful, returns access_token and refresh_token" },
-          "400": { "description": "Missing email or password" },
-          "401": { "description": "Invalid login credentials" }
+          "200": {
+            "description": "Login successful, returns access_token and refresh_token"
+          },
+          "400": {
+            "description": "Missing email or password"
+          },
+          "401": {
+            "description": "Invalid login credentials"
+          }
         }
       }
     },
@@ -87,10 +97,18 @@
       "post": {
         "summary": "End the current user session",
         "tags": ["Auth"],
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "204": { "description": "Logged out successfully" },
-          "401": { "description": "Missing or invalid token" }
+          "204": {
+            "description": "Logged out successfully"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          }
         }
       }
     },
@@ -99,7 +117,9 @@
         "summary": "Read open public information",
         "tags": ["Public"],
         "responses": {
-          "200": { "description": "Public message returned" }
+          "200": {
+            "description": "Public message returned"
+          }
         }
       }
     },
@@ -107,10 +127,18 @@
       "get": {
         "summary": "Read authenticated user profile metadata",
         "tags": ["Protected"],
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "200": { "description": "Authenticated user details" },
-          "401": { "description": "Missing, malformed, or invalid token" }
+          "200": {
+            "description": "Authenticated user details"
+          },
+          "401": {
+            "description": "Missing, malformed, or invalid token"
+          }
         }
       }
     },
@@ -118,10 +146,18 @@
       "get": {
         "summary": "Read authenticated user dashboard",
         "tags": ["Protected"],
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "200": { "description": "Dashboard data returned" },
-          "401": { "description": "Missing, malformed, or invalid token" }
+          "200": {
+            "description": "Dashboard data returned"
+          },
+          "401": {
+            "description": "Missing, malformed, or invalid token"
+          }
         }
       }
     }
