@@ -119,3 +119,6 @@ app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT} and connected to Supabase`);
   console.log(`Swagger UI available at http://localhost:${PORT}/docs`);
 });
+app.get('/', (req, res) => {
+  return res.redirect('/docs');
+});
