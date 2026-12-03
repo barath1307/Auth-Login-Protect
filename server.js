@@ -5,7 +5,7 @@ const supabase = require('./supabaseClient');
 const app = express();
 app.use(express.json());
 
-// POST /auth/signup
+// POST /auth/signup (Stage 1)
 app.post('/auth/signup', async (req, res) => {
   const { email, password } = req.body;
 
@@ -25,7 +25,7 @@ app.post('/auth/signup', async (req, res) => {
   });
 });
 
-// POST /auth/login
+// POST /auth/login (Stage 1)
 app.post('/auth/login', async (req, res) => {
   const { email, password } = req.body;
 
@@ -48,15 +48,16 @@ app.post('/auth/login', async (req, res) => {
     user: data.user,
   });
 });
-// GET /public/info
+
+// GET /public/info (Stage 2)
 app.get('/public/info', (req, res) => {
   return res.status(200).json({
     message: 'Welcome stranger! This info is public.',
   });
 });
 
-// GET /protected/profile (Stage 2: check header presence only)
-app.get('/protected/profile', (req, res) => {
+// GET /protected/profile (Stage 3: verify token with Supabase)
+app.get('/protected/profile', async (req, res) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -68,10 +69,19 @@ app.get('/protected/profile', (req, res) => {
     return res.status(401).json({ error: 'Access token required' });
   }
 
+  const { data, error } = await supabase.auth.getUser(token);
+
+  if (error || !data.user) {
+    return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+
   return res.status(200).json({
-    message: 'Token received (not verified yet)',
+    id: data.user.id,
+    email: data.user.email,
+    created_at: data.user.created_at,
   });
 });
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
