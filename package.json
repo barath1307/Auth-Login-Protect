@@ -1,0 +1,27 @@
+{
+  "name": "auth-login-protect",
+  "version": "1.0.0",
+  "description": "Secure authentication REST API using Express and Supabase Auth with JWT middleware and Swagger UI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "auth",
+    "jwt",
+    "supabase",
+    "express",
+    "swagger"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
